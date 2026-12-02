@@ -1,0 +1,41 @@
+cihaz_id,model_kodu,seri,guc_kw,lokasyon,mevcut_saat,gunluk_calisma_saati,son_guncelleme
+CMP-GA-7-01,GA-7,GA Serisi (Standart),7,Montaj Hattı-1,23452,12,2026-12-02
+CMP-GA-11-01,GA-11,GA Serisi (Standart),11,Boya Tesisi,26799,20,2026-12-02
+CMP-GA-15-01,GA-15,GA Serisi (Standart),15,Dökümhane,9814,16,2026-12-02
+CMP-GA-22-01,GA-22,GA Serisi (Standart),22,Temiz Oda (İlaç),5858,12,2026-12-02
+CMP-GA-30-01,GA-30,GA Serisi (Standart),30,Montaj Hattı-1,16325,12,2026-12-02
+CMP-GA-37-01,GA-37,GA Serisi (Standart),37,Boya Tesisi,5570,16,2026-12-02
+CMP-GA-45-01,GA-45,GA Serisi (Standart),45,Temiz Oda (İlaç),19059,12,2026-12-02
+CMP-GA-55-01,GA-55,GA Serisi (Standart),55,Boya Tesisi,9015,24,2026-12-02
+CMP-GA-75-01,GA-75,GA Serisi (Standart),75,Ana Hava İstasyonu,17219,20,2026-12-02
+CMP-GA-90-01,GA-90,GA Serisi (Standart),90,Ana Hava İstasyonu,30985,12,2026-12-02
+CMP-GA-110-01,GA-110,GA Serisi (Standart),110,Dökümhane,28905,16,2026-12-02
+CMP-GA-132-01,GA-132,GA Serisi (Standart),132,CNC Atölyesi,16348,20,2026-12-02
+CMP-GA-160-01,GA-160,GA Serisi (Standart),160,Ana Hava İstasyonu,7594,16,2026-12-02
+CMP-GA-200-01,GA-200,GA Serisi (Standart),200,Montaj Hattı-1,13529,12,2026-12-02
+CMP-GA-250-01,GA-250,GA Serisi (Standart),250,CNC Atölyesi,14949,12,2026-12-02
+CMP-GA-315-01,GA-315,GA Serisi (Standart),315,Temiz Oda (İlaç),30270,20,2026-12-02
+CMP-GA-30+-01,GA-30+,GA+ Serisi,30,Dökümhane,11167,12,2026-12-02
+CMP-GA-37+-01,GA-37+,GA+ Serisi,37,Paketleme Ünitesi,17554,12,2026-12-02
+CMP-GA-45+-01,GA-45+,GA+ Serisi,45,Ana Hava İstasyonu,5082,20,2026-12-02
+CMP-GA-55+-01,GA-55+,GA+ Serisi,55,Temiz Oda (İlaç),23099,20,2026-12-02
+CMP-GA-75+-01,GA-75+,GA+ Serisi,75,Montaj Hattı-1,8800,12,2026-12-02
+CMP-GA-90+-01,GA-90+,GA+ Serisi,90,Ana Hava İstasyonu,24168,16,2026-12-02
+CMP-GA-110+-01,GA-110+,GA+ Serisi,110,Ana Hava İstasyonu,11982,12,2026-12-02
+CMP-GA-132+-01,GA-132+,GA+ Serisi,132,Paketleme Ünitesi,10128,12,2026-12-02
+CMP-GA-160+-01,GA-160+,GA+ Serisi,160,Dökümhane,11608,24,2026-12-02
+CMP-GA-7VSD+-01,GA-7VSD+,GA VSD / VSD+ Serisi,7,Boya Tesisi,29832,20,2026-12-02
+CMP-GA-15VSD+-01,GA-15VSD+,GA VSD / VSD+ Serisi,15,Boya Tesisi,14630,20,2026-12-02
+CMP-GA-37VSD+-01,GA-37VSD+,GA VSD / VSD+ Serisi,37,Dökümhane,24460,20,2026-12-02
+CMP-GA-75VSD+-01,GA-75VSD+,GA VSD / VSD+ Serisi,75,Temiz Oda (İlaç),24898,12,2026-12-02
+CMP-GA-110VSD+-01,GA-110VSD+,GA VSD / VSD+ Serisi,110,Temiz Oda (İlaç),23306,16,2026-12-02
+CMP-GA-160VSD-01,GA-160VSD,GA VSD / VSD+ Serisi,160,Boya Tesisi,26392,16,2026-12-02
+CMP-GA-315VSD-01,GA-315VSD,GA VSD / VSD+ Serisi,315,CNC Atölyesi,17647,24,2026-12-02
+CMP-ZT-55-01,ZT-55,ZR / ZT Serisi (Yağsız),55,Temiz Oda (İlaç),23471,16,2026-12-02
+CMP-ZR-75-01,ZR-75,ZR / ZT Serisi (Yağsız),75,Temiz Oda (İlaç),24933,20,2026-12-02
+CMP-ZR-90-01,ZR-90,ZR / ZT Serisi (Yağsız),90,Temiz Oda (İlaç),30118,12,2026-12-02
+CMP-ZT-145-01,ZT-145,ZR / ZT Serisi (Yağsız),145,Temiz Oda (İlaç),10005,12,2026-12-02
+CMP-ZR-160-01,ZR-160,ZR / ZT Serisi (Yağsız),160,Temiz Oda (İlaç),28879,20,2026-12-02
+CMP-ZR-315-01,ZR-315,ZR / ZT Serisi (Yağsız),315,Temiz Oda (İlaç),15645,20,2026-12-02
+CMP-ZR-500-01,ZR-500,ZR / ZT Serisi (Yağsız),500,Temiz Oda (İlaç),4668,16,2026-12-02
+CMP-ZR-750-01,ZR-750,ZR / ZT Serisi (Yağsız),750,Temiz Oda (İlaç),21085,20,2026-12-02
