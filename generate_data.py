@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Created on Wed Dec  2 17:33:22 2026
 
@@ -10,7 +9,7 @@ import random
 from datetime import datetime, timedelta
 
 def create_databases():
-    # 1. TÜM 40 KOMPRESÖR MODELİNİN TANIMLANMASI (Model Kodu, Seri Adı, Motor Gücü kW)
+    #KOMPRESÖR MODELİNİN TANIMLANMASI (Model Kodu, Seri Adı, Motor Gücü kW)
     models_data = [
         # GA Serisi (Standart Sabit Devirli - 16 Model)
         ("GA-7", "GA Series (Standard)", 7), ("GA-11", "GA Series (Standard)", 11),
@@ -44,21 +43,20 @@ def create_databases():
 
     catalog_rows = []
 
-    # Her model için kW ve teknoloji tipine göre 4 kademeli bakım planını oluşturuyoruz
+    # Her model için kW ve teknoloji tipine göre 4 kademeli bakım planı
     for model, series, kw in models_data:
         is_oil_free = "Oil-Free" in series
         is_vsd = "VSD" in series
 
         # Yağsız ve VSD modeller için parça/işçilik maliyet çarpanları
         tech_multiplier = 1.45 if is_oil_free else (1.15 if is_vsd else 1.0)
-        kw_factor = 1 + (kw / 100.0)
+        kw_factor = 1 + (kw / 100.0)  #kw arttıkca bakım süresi ve gerekli adam sayısı artıyor
 
-        # Uçak bakımındaki Check A, B, C, D mantığına eşdeğer 4 bakım kademesi
         plans = [
             {
                 "maintenance_type": "Service Plan A (Check A)",
                 "interval_hours": 4000,
-                "man_hours": round(1.5 * kw_factor * (1.2 if is_oil_free else 1.0), 1),
+                "man_hours": round(1.5 * kw_factor * (1.2 if is_oil_free else 1.0), 1), # yağsız ZR/ZT serilerinde çift kademeli sıkıştırma bloğu bulunduğu için bu sonuca ek olarak 1.2 teknoloji çarpanı uygulanır
                 "downtime_hours": round(2.0 * kw_factor, 1),
                 "cost_usd": round((220 + kw * 3.2) * tech_multiplier, 2),
                 "checklist": (
@@ -70,7 +68,7 @@ def create_databases():
             {
                 "maintenance_type": "Service Plan B (Check B)",
                 "interval_hours": 8000,
-                "man_hours": round(3.5 * kw_factor * (1.2 if is_oil_free else 1.0), 1),
+                "man_hours": round(3.5 * kw_factor * (1.2 if is_oil_free else 1.0), 1),  # yağsız ZR/ZT serilerinde çift kademeli sıkıştırma bloğu bulunduğu için bu sonuca ek olarak 1.2 teknoloji çarpanı uygulanır
                 "downtime_hours": round(4.5 * kw_factor, 1),
                 "cost_usd": round((550 + kw * 6.8) * tech_multiplier, 2),
                 "checklist": (
@@ -174,4 +172,4 @@ def create_databases():
 
 if __name__ == "__main__":
     create_databases()
-    print("Success! Databases created in English.")
+    print("db created")
