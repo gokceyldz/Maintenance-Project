@@ -29,7 +29,7 @@ def load_data():
 catalog_df, fleet_df, history_df = load_data()
 
 # Ana başlık ve proje açıklaması
-st.title("🏭 Atlas Copco Industrial Compressor Maintenance Planning System")
+st.title("Industrial Compressor Maintenance Planning System")
 st.markdown("Preventive and Planned Maintenance (**Service Plan A / B / C / Overhaul**) tracking system across **40 compressor models**.")
 
 # Sol yan menü: Seri ve Model seçimi
@@ -88,7 +88,7 @@ st.divider()
 left_col, right_col = st.columns([1, 1.3])
 
 with left_col:
-    st.subheader("📋 Next Maintenance Work Order")
+    st.subheader("Next Maintenance Work Order")
     st.warning(f"**Maintenance Package:** {plan_info['maintenance_type']} (@ {next_hour:,} hrs)")
     st.write(f"**Inspection & Replacement Checklist:** {plan_info['checklist']}")
     st.write(f"**Required Labor (Man-Hours):** {plan_info['man_hours']} man-hours")
@@ -96,7 +96,7 @@ with left_col:
     st.write(f"**Spare Parts + Service Cost:** ${plan_info['cost_usd']:,.2f}")
 
     # Yeni bakım tamamlama ve veri tabanını güncelleme paneli
-    with st.expander("✅ Mark This Maintenance as Completed"):
+    with st.expander("Mark This Maintenance as Completed"):
         note = st.text_input("Technician Note:", value="OEM service kit installed, pressure and temperature tests passed.")
         if st.button("Log Maintenance & Update Running Hours"):
             # Yeni bakım kaydını oluştur
@@ -123,7 +123,7 @@ with left_col:
             st.rerun()
 
 with right_col:
-    st.subheader("📜 Maintenance History Log")
+    st.subheader("Maintenance History Log")
     device_history = history_df[history_df["device_id"] == device_id].sort_values(by="maintenance_hours", ascending=False)
     if device_history.empty:
         st.info("This asset has not reached its first 4,000-hour maintenance interval yet.")
@@ -137,7 +137,7 @@ with right_col:
 st.divider()
 
 # Alt bölüm: Seçilen modelin tüm resmi bakım standartları kataloğu
-st.subheader(f"📖 {selected_model} Official Preventive Maintenance Schedule")
+st.subheader(f" {selected_model} Official Preventive Maintenance Schedule")
 model_catalog = catalog_df[catalog_df["model_code"] == selected_model]
 st.dataframe(
     model_catalog[["maintenance_type", "interval_hours", "man_hours", "downtime_hours", "cost_usd", "checklist"]],
