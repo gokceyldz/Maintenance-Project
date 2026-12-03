@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Created on Wed Dec  2 17:35:08 2026
 
@@ -11,10 +10,9 @@ import pandas as pd
 from datetime import datetime, timedelta
 from generate_data import create_databases
 
-# Sayfa yapılandırması (Tarayıcı sekme başlığı ve geniş ekran düzeni)
 st.set_page_config(page_title="Atlas Copco Maintenance Planning (CMMS)", layout="wide")
 
-# Eğer CSV dosyaları klasörde yoksa (örneğin bulutta ilk açılışta) otomatik oluştur
+# Eğer CSV dosyaları klasörde yoksa otomatik oluştur
 if not (os.path.exists("models_catalog.csv") and os.path.exists("fleet_inventory.csv") and os.path.exists("maintenance_history.csv")):
     create_databases()
 
@@ -28,18 +26,17 @@ def load_data():
 
 catalog_df, fleet_df, history_df = load_data()
 
-# Ana başlık ve proje açıklaması
 st.title("Industrial Compressor Maintenance Planning System")
 st.markdown("Preventive and Planned Maintenance (**Service Plan A / B / C / Overhaul**) tracking system across **40 compressor models**.")
 
 # Sol yan menü: Seri ve Model seçimi
-st.sidebar.header("🔍 Equipment / Model Lookup")
+st.sidebar.header("Equipment / Model Lookup")
 selected_series = st.sidebar.selectbox("1. Select Compressor Series:", ["All"] + list(fleet_df["series"].unique()))
 
 filtered_fleet = fleet_df if selected_series == "All" else fleet_df[fleet_df["series"] == selected_series]
 selected_model = st.sidebar.selectbox("2. Select Model Code:", filtered_fleet["model_code"].unique())
 
-# Seçilen modele ait fiziksel cihaz bilgilerini çekiyoruz
+# Seçilen modele ait fiziksel cihaz bilgilerini çekme
 device_row = filtered_fleet[filtered_fleet["model_code"] == selected_model].iloc[0]
 device_id = device_row["device_id"]
 
@@ -53,7 +50,7 @@ def get_next_maintenance(current_hour, daily_hours, model_code):
     days_left = int(remaining_hours / daily_hours)
     estimated_date = datetime(2026, 12, 2) + timedelta(days=days_left)
 
-    # Eşik saatin hangi bakım paketine (Check A/B/C/D) denk geldiğini belirle
+    # Eşik saatin hangi bakım paketine (Check A/B/C/D) denk geldiğini belirleme
     if next_milestone % 32000 == 0:
         next_type = "Major Overhaul (Check D)"
     elif next_milestone % 16000 == 0:
@@ -63,7 +60,7 @@ def get_next_maintenance(current_hour, daily_hours, model_code):
     else:
         next_type = "Service Plan A (Check A)"
 
-    # Katalog tablosundan ilgili model ve bakım türünün detaylarını çek
+    # Katalog tablosundan ilgili model ve bakım türünün detaylarını çekme
     plan_details = catalog_df[
         (catalog_df["model_code"] == model_code) &
         (catalog_df["maintenance_type"] == next_type)
@@ -75,7 +72,7 @@ next_hour, rem_hours, days_left, est_date, plan_info = get_next_maintenance(
     device_row["current_hours"], device_row["daily_operating_hours"], selected_model
 )
 
-# Üst bölüm: 4 adet özet KPI kartı
+# Üst bölüm: 4 adet özet kartı
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Current Running Hours", f"{device_row['current_hours']:,} hrs", f"Daily Avg: {device_row['daily_operating_hours']} hrs/day")
 col2.metric("Next Scheduled Maintenance", plan_info["maintenance_type"], f"Target: {next_hour:,} hrs")
